@@ -1,3 +1,9 @@
 spring:
   application:
     name: code-advent-2026
+
+# TODO: add an "aoc" section that AocProperties will read:
+#   - year (2026)
+#   - session: read it from an environment variable, e.g. ${AOC_SESSION:} (never commit the real value)
+#   - inputs-dir: folder for cached inputs (e.g. "inputs", already in .gitignore)
+#   - user-agent: AoC asks automated tools to identify themselves

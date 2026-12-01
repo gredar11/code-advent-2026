@@ -35,3 +35,6 @@ out/
 
 ### VS Code ###
 .vscode/
+
+### Advent of Code inputs (do not commit) ###
+inputs/
