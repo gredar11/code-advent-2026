@@ -5,5 +5,10 @@ package advent.solutions;
 //  - Object part1(String input)
 //  - Object part2(String input)
 //  Returning Object lets an answer be a number or a string.
-public class Solution {
+public interface Solution {
+    public int day();
+
+    Object part1(String input);
+
+    Object part2(String input);
 }
