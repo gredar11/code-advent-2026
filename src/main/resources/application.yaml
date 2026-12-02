@@ -6,7 +6,7 @@ server:
   port: 8080
 
 aoc:
-  year: 2025
+  year: 2026
   inputs-dir: inputs
   session: ${AOC_SESSION:}
   user-agent: ${AOC_USERAGENT:}
