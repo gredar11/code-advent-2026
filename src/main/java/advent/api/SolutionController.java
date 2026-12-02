@@ -10,14 +10,8 @@ import org.springframework.web.server.ResponseStatusException;
 
 import java.util.SortedSet;
 
-// TODO: HTTP endpoints. Keep it thin: no logic here, only call SolutionRunner / InputService.
-//  - @RestController, @RequestMapping("/api/days")
-//  - GET  /api/days                         -> list of implemented days
-//  - GET  /api/days/{day}/parts/{part}      -> solve with your real input (InputService)
-//  - POST /api/days/{day}/parts/{part}      -> solve with input from the request body
-//         (consumes "text/plain"), handy for the example from the puzzle text
-//  hint: @PathVariable, @RequestBody, constructor injection
-//  try it: curl localhost:8080/api/days/1/parts/1
+// TODO: GET /api/days/{day}/parts/{part} should solve with your real input from InputService
+//  (it passes "" for now).
 @RestController
 @RequestMapping("/api")
 public class SolutionController {

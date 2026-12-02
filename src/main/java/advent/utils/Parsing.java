@@ -3,9 +3,7 @@ package advent.utils;
 import java.util.List;
 import java.util.function.Function;
 
-// TODO: static helpers for turning input text into data (final class, private constructor).
-//  Ideas, add them as puzzles need them:
-//  - List<String> lines(String input)
+// TODO: more helpers, add them as puzzles need them:
 //  - List<String> blocks(String input)         -> parts separated by an empty line
 //  - long[] / List<Long> numbers(String line)  -> all integers in a line, incl. negative (regex -?\d+)
 //  - char[][] charGrid(String input)
