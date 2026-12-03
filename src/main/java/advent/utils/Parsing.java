@@ -19,4 +19,13 @@ public final class Parsing {
     public static <T> List<T> mapLines(String input, Function<String, T> converter) {
         return lines(input).stream().map(converter).toList();
     }
+
+    public static char[][] charGrid(String input) {
+        var lines = lines(input).stream().filter(x -> !x.isBlank()).toList();
+        char[][] grid = new char[lines.size()][];
+        for (int i = 0; i < lines.size(); i++) {
+            grid[i] = lines.get(i).toCharArray();
+        }
+        return grid;
+    }
 }
