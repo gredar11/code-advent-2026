@@ -3,6 +3,7 @@ package advent.solutions.day04;
 import advent.solutions.Solution;
 import advent.utils.Parsing;
 import com.google.common.collect.Lists;
+import com.google.common.primitives.Chars;
 import org.springframework.stereotype.Service;
 
 import java.util.Collections;
@@ -11,11 +12,15 @@ import java.util.List;
 
 @Service
 public class Day04 implements Solution {
-    private static boolean isValidInstruction(String barcode, List<Character> instruction) {
+    private static boolean isValidInstruction(String barcode, char[] instruction) {
         var idx = 0;
         while (idx < barcode.length()) {
-            for (int i = 0; i < instruction.size() && idx < barcode.length(); i++, idx++) {
-                var ch = instruction.get(i);
+            for (int i = 0; i < instruction.length && idx < barcode.length(); i++, idx++) {
+                var ch = instruction[i];
+                if (ch == '?') {
+                    ch = barcode.charAt(idx);
+                    instruction[i] = ch;
+                }
                 if (barcode.charAt(idx) == '?') {
                     continue;
                 }
@@ -46,7 +51,7 @@ public class Day04 implements Solution {
         for (int i = uniqueChars.size(); i <= len; i++) {
             var cartesianProduct = Lists.cartesianProduct(Collections.nCopies(i, uniqueInstructions));
             for (var instr : cartesianProduct) {
-                if (isValidInstruction(barcode, instr)) {
+                if (isValidInstruction(barcode, Chars.toArray(instr))) {
                     return instr.size();
                 }
             }
@@ -72,6 +77,14 @@ public class Day04 implements Solution {
     @Override
     public Object part2(String input) {
         var barcode = String.join("", Parsing.lines(input));
-        return calculateMinimalInstruction(barcode);
+        for (int i = 1; i < barcode.length(); i++) {
+            var substr = barcode.substring(0, i).toCharArray();
+            if (isValidInstruction(barcode, substr)) {
+                return substr.length;
+            }
+        }
+        throw new IllegalArgumentException("can't to choose instruction");
     }
+
+
 }

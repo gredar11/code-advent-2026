@@ -23,6 +23,7 @@ dependencies {
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
     implementation("org.springframework.boot:spring-boot-starter-restclient")
     implementation("com.google.guava:guava:33.8.0-jre")
+    implementation("org.jgrapht:jgrapht-core:1.5.3")
 }
 
 tasks.withType<Test> {
